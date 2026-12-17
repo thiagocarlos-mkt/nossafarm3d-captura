@@ -64,7 +64,7 @@ a{text-decoration:none}
 </div>
 <script>
 (function(){
-var WEBHOOK='https://n8n.srv1203303.hstgr.cloud/webhook-test/1142d43a-8ea9-4549-847f-2e588587ebf7';
+var WEBHOOK='https://n8n.srv1203303.hstgr.cloud/webhook/1142d43a-8ea9-4549-847f-2e588587ebf7';
 var UTM=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
 var q=new URLSearchParams(location.search);
 function mask(v){var d=v.replace(/\D/g,'').slice(0,11);if(d.length>6)return d.length>10?'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7):'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);if(d.length>2)return '('+d.slice(0,2)+') '+d.slice(2);return d?'('+d:'';}
@@ -96,10 +96,9 @@ document.querySelectorAll('form.lead').forEach(function(f){
  nm.addEventListener('input',check); ck.addEventListener('change',check);
  f.addEventListener('submit',function(e){
   e.preventDefault(); tried=true; var r=check(); if(!r.ok||busy)return; busy=true;
-  var p=send(nm.value.trim(),ph.value,r.digits);
-  box.querySelector('.js-form').hidden=true; box.querySelector('.js-sent').hidden=false;
-  var go=function(){location.href=next;};
-  Promise.race([p,new Promise(function(res){setTimeout(res,1500);})]).then(go,go);
+  f.querySelector('button').textContent='ENVIANDO...';
+  send(nm.value.trim(),ph.value,r.digits);
+  location.href=next;
  });
 });
 })();
